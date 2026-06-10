@@ -1,0 +1,57 @@
+# =============================================================================
+# trading_bot — Sample Log Output
+# This file contains realistic example log entries for:
+#   1. A successful MARKET BUY order
+#   2. A successful LIMIT BUY order
+#   3. A successful STOP_MARKET SELL order
+#   4. A failed validation attempt (invalid symbol)
+#   5. A failed validation attempt (missing LIMIT price)
+#   6. A Binance API error (insufficient margin)
+# =============================================================================
+
+# ── [1] Successful MARKET BUY ─────────────────────────────────────────────────
+# Command: python cli.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.001
+
+2024-01-15 09:23:40 | INFO     | bot.client                    | Binance Futures Testnet client initialised | base_url=https://testnet.binancefuture.com
+2024-01-15 09:23:40 | INFO     | bot.orders                    | Order request:  {"symbol": "BTCUSDT", "side": "BUY", "type": "MARKET", "quantity": 0.001}
+2024-01-15 09:23:41 | INFO     | bot.orders                    | Order response: {"orderId": 3784920148, "symbol": "BTCUSDT", "status": "FILLED", "clientOrderId": "x-Cb7ytekUp3a1b2c3d4e5f6a7", "price": "0", "avgPrice": "42318.50000", "origQty": "0.001", "executedQty": "0.001", "cumQty": "0.001", "cumQuote": "42.31850", "timeInForce": "GTC", "type": "MARKET", "reduceOnly": false, "closePosition": false, "side": "BUY", "positionSide": "BOTH", "stopPrice": "0", "workingType": "CONTRACT_PRICE", "priceProtect": false, "origType": "MARKET", "updateTime": 1705311821547}
+2024-01-15 09:23:41 | INFO     | bot.orders                    | MARKET BUY placed successfully | orderId=3784920148 | status=FILLED
+2024-01-15 09:23:41 | INFO     | __main__                      | CLI completed successfully | symbol=BTCUSDT order_type=MARKET side=BUY
+
+# ── [2] Successful LIMIT BUY ──────────────────────────────────────────────────
+# Command: python cli.py --symbol BTCUSDT --side BUY --type LIMIT --quantity 0.001 --price 50000
+
+2024-01-15 09:31:17 | INFO     | bot.client                    | Binance Futures Testnet client initialised | base_url=https://testnet.binancefuture.com
+2024-01-15 09:31:17 | INFO     | bot.orders                    | Order request:  {"symbol": "BTCUSDT", "side": "BUY", "type": "LIMIT", "quantity": 0.001, "price": 50000.0, "timeInForce": "GTC"}
+2024-01-15 09:31:18 | INFO     | bot.orders                    | Order response: {"orderId": 3784931205, "symbol": "BTCUSDT", "status": "NEW", "clientOrderId": "x-Cb7ytekUp9f8e7d6c5b4a3b2", "price": "50000", "avgPrice": "0.00000", "origQty": "0.001", "executedQty": "0", "cumQty": "0", "cumQuote": "0", "timeInForce": "GTC", "type": "LIMIT", "reduceOnly": false, "closePosition": false, "side": "BUY", "positionSide": "BOTH", "stopPrice": "0", "workingType": "CONTRACT_PRICE", "priceProtect": false, "origType": "LIMIT", "updateTime": 1705312278012}
+2024-01-15 09:31:18 | INFO     | bot.orders                    | LIMIT BUY placed successfully | orderId=3784931205 | status=NEW | price=50000.0
+2024-01-15 09:31:18 | INFO     | __main__                      | CLI completed successfully | symbol=BTCUSDT order_type=LIMIT side=BUY
+
+# ── [3] Successful STOP_MARKET SELL ───────────────────────────────────────────
+# Command: python cli.py --symbol BTCUSDT --side SELL --type STOP_MARKET --quantity 0.001 --stop-price 40000
+
+2024-01-15 09:44:02 | INFO     | bot.client                    | Binance Futures Testnet client initialised | base_url=https://testnet.binancefuture.com
+2024-01-15 09:44:02 | INFO     | bot.orders                    | Order request:  {"symbol": "BTCUSDT", "side": "SELL", "type": "STOP_MARKET", "quantity": 0.001, "stopPrice": 40000.0}
+2024-01-15 09:44:03 | INFO     | bot.orders                    | Order response: {"orderId": 3784945301, "symbol": "BTCUSDT", "status": "NEW", "clientOrderId": "x-Cb7ytekUp1a2b3c4d5e6f7a8", "price": "0", "avgPrice": "0.00000", "origQty": "0.001", "executedQty": "0", "cumQty": "0", "cumQuote": "0", "timeInForce": "GTC", "type": "STOP_MARKET", "reduceOnly": false, "closePosition": false, "side": "SELL", "positionSide": "BOTH", "stopPrice": "40000", "workingType": "CONTRACT_PRICE", "priceProtect": false, "origType": "STOP_MARKET", "updateTime": 1705312943874}
+2024-01-15 09:44:03 | INFO     | bot.orders                    | STOP_MARKET SELL placed successfully | orderId=3784945301 | status=NEW | stopPrice=40000.0
+2024-01-15 09:44:03 | INFO     | __main__                      | CLI completed successfully | symbol=BTCUSDT order_type=STOP_MARKET side=SELL
+
+# ── [4] Validation failure — invalid symbol ───────────────────────────────────
+# Command: python cli.py --symbol BTCETH --side BUY --type MARKET --quantity 0.001
+
+2024-01-15 09:45:31 | INFO     | __main__                      | CLI invoked | symbol=BTCETH side=BUY type=MARKET quantity=0.001 price=None stop_price=None log_level=INFO
+2024-01-15 09:45:31 | WARNING  | __main__                      | Validation failed: Invalid symbol 'BTCETH'. Symbol must end with 'USDT' (e.g., BTCUSDT, ETHUSDT, SOLUSDT).
+
+# ── [5] Validation failure — missing LIMIT price ──────────────────────────────
+# Command: python cli.py --symbol BTCUSDT --side BUY --type LIMIT --quantity 0.001
+
+2024-01-15 09:46:14 | INFO     | __main__                      | CLI invoked | symbol=BTCUSDT side=BUY type=LIMIT quantity=0.001 price=None stop_price=None log_level=INFO
+2024-01-15 09:46:14 | WARNING  | __main__                      | Validation failed: Price is required for LIMIT orders. Use --price <value>.
+
+# ── [6] Binance API error — order would immediately trigger ───────────────────
+# Command: python cli.py --symbol BTCUSDT --side SELL --type STOP_MARKET --quantity 0.001 --stop-price 99999
+
+2024-01-15 09:47:55 | INFO     | bot.client                    | Binance Futures Testnet client initialised | base_url=https://testnet.binancefuture.com
+2024-01-15 09:47:55 | INFO     | bot.orders                    | Order request:  {"symbol": "BTCUSDT", "side": "SELL", "type": "STOP_MARKET", "quantity": 0.001, "stopPrice": 99999.0}
+2024-01-15 09:47:56 | ERROR    | bot.orders                    | STOP_MARKET SELL order failed — BinanceAPIException: code=-2021 msg=Order would immediately trigger.
+2024-01-15 09:47:56 | ERROR    | __main__                      | Order placement failed: Binance API error [-2021]: Order would immediately trigger.
